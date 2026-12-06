@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Reelio 用户 Wiki。部署、媒体库扫描、播放器连接和日常管理。">
+<title>备份、升级与排障 · Reelio 用户 Wiki</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a href="#content" class="skip">跳到正文</a>
+<header class="top"><div class="top-inner">
+<a href="index.html" class="brand">Reelio 用户 Wiki</a>
+<a href="deploy.html#安装文件" class="top-download">安装文件</a>
+</div></header>
+<div class="layout">
+<nav aria-label="Wiki 目录" class="sidebar"><a href="index.html">首页</a><a href="deploy.html">部署与首次登录</a><a href="library.html">添加第一个媒体库</a><a href="scan.html">首次扫描与日常更新</a><a href="storage.html">STRM、115 和其他存储</a><a href="playback.html">连接播放器与配置线路</a><a href="accounts.html">账号、注册与订阅</a><a href="integrations.html">Telegram、Webhook 与 ResourceTool</a><a href="maintenance.html" aria-current="page">备份、升级与排障</a></nav>
+<main id="content"><article>
+<h1>备份、升级与排障</h1>
+<p class="lead">确认版本、保存数据，并排查常见问题。</p><h3 id="备份和升级">备份和升级</h3>
+<ol>
+<li>在 <strong>系统运维 → 备份与还原</strong> 创建备份并下载。另行保留 <code>.env</code>、Compose、<code>/data</code> 持久化数据和媒体文件。数据库备份和媒体文件需要分别保管。</li>
+<li>在原部署目录修改 <code>.env</code> 的 <code>REELIO_TAG</code>，填写要升级的版本号。</li>
+<li>用以下命令更新应用和扫描 worker。旧项目如果使用其他服务名，请使用其 Compose 里的实际服务名。</li>
+</ol>
+<pre><code class="language-bash">docker compose pull serve worker
+docker compose up -d --no-deps --no-build serve worker
+docker compose ps
+</code></pre>
+<ol>
+<li>刷新网页并查看「运行状态」中的实际版本，再播放一条媒体、运行一次普通扫描。若需要回退，先确认旧应用能使用当前数据库结构。升级涉及数据库迁移时，使用回退目标版本的备份恢复。保留原有数据卷，升级时不要勾选删除卷。</li>
+</ol>
+<h3 id="日常管理入口">日常管理入口</h3>
+<table>
+<thead>
+<tr>
+<th>想做什么</th>
+<th>在哪里操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>查看谁在播放、播放了什么</td>
+<td><strong>播放与监控 → 实时监控</strong> 或 <strong>播放明细</strong>。</td>
+</tr>
+<tr>
+<td>投放监控大屏</td>
+<td>在后台右上角点击 <strong>数据大屏</strong>，查看播放带宽、观看趋势和媒体库分布。</td>
+</tr>
+<tr>
+<td>查日志或任务失败原因</td>
+<td><strong>系统运维 → 运行日志</strong> 可按级别筛选。扫描和元数据任务则到 <strong>任务队列</strong> 查看。</td>
+</tr>
+<tr>
+<td>检查账号修改、删除等管理操作</td>
+<td><strong>系统运维 → 审计日志</strong>。</td>
+</tr>
+<tr>
+<td>修改服务名称和公告</td>
+<td><strong>系统设置 → 常规设置</strong>。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="常见故障">常见故障</h3>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>先检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同一个 Wi-Fi 里也打不开面板</td>
+<td>用 NAS 的局域网 IP 和实际面板端口，检查发布地址是否允许局域网访问，再检查宿主机防火墙。</td>
+</tr>
+<tr>
+<td>目录为空或选不到文件</td>
+<td>核对宿主机路径、容器挂载、允许根目录和读取权限。外接网盘先确认宿主机挂载仍在线。</td>
+</tr>
+<tr>
+<td>扫描一直排队</td>
+<td>检查 worker 容器是否运行，到任务队列和运行日志查看状态。</td>
+</tr>
+<tr>
+<td>扫完找不到影片</td>
+<td>确认电影和剧集类型、文件格式、命名、目录路径及是否被排除。用条目浏览确认入库结果。</td>
+</tr>
+<tr>
+<td>有片名但没有封面</td>
+<td>确认匹配任务结束，检查元数据服务连通性和 TMDB ID，再到「媒体整理」处理。</td>
+</tr>
+<tr>
+<td>能浏览但播不了</td>
+<td>核对面板和播放端口、线路以及客户端准入。STRM 先检查目标地址或路径映射，115 则检查取链配置和账号状态。</td>
+</tr>
+<tr>
+<td>更新了 <code>latest</code>，面板仍显示旧版本</td>
+<td>查看当前运行容器的镜像和面板版本。改用官方明确版本号，再拉取镜像并重建 Reelio 服务。如果镜像加速返回旧副本，核对官方标签或镜像摘要。</td>
+</tr>
+<tr>
+<td>忘了管理员密码</td>
+<td>在原 Compose 项目中运行 <code>docker compose exec serve /app/reeliod admin reset-password -username admin</code>。使用命令给出的一次性密码登录并更换。</td>
+</tr>
+</tbody>
+</table>
+</article><nav aria-label="相邻章节" class="pager"><a href="integrations.html">← Telegram、Webhook 与 ResourceTool</a></nav></main>
+</div>
+</body>
+</html>

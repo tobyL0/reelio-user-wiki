@@ -1,0 +1,76 @@
+:root {
+  color-scheme: light dark;
+  --page: #f2f6fa;
+  --surface: #fff;
+  --ink: #152940;
+  --muted: #50647b;
+  --line: #d9e4ef;
+  --accent: #005f76;
+  --accent-bg: #e4f3f7;
+  --code: #13263a;
+  --code-text: #f1f7ff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #111e2c; --surface: #172738; --ink: #edf5ff;
+    --muted: #b4c7da; --line: #334b61; --accent: #91deed;
+    --accent-bg: #203d51; --code: #0d1927; --code-text: #edf5ff;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; min-height: 100vh; color: var(--ink); background: var(--page);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+a { color: var(--accent); text-underline-offset: .2em; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 3px; }
+.skip { position: absolute; z-index: 3; left: 1rem; top: -5rem; background: var(--surface); padding: .5rem 1rem; }
+.skip:focus { top: 1rem; }
+.top { background: var(--surface); border-bottom: 1px solid var(--line); }
+.top-inner { max-width: 1240px; margin: auto; padding: .9rem 1.4rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.brand { font-weight: 750; font-size: 1.15rem; text-decoration: none; color: var(--ink); }
+.top-download { font-size: .91rem; font-weight: 650; }
+.layout { width: min(1240px, 100%); margin: auto; display: grid; grid-template-columns: 218px minmax(0, 1fr); gap: 2.2rem; padding: 2rem 1.4rem 3rem; align-items: start; }
+.sidebar { position: sticky; top: 1.5rem; }
+.sidebar a { display: block; padding: .46rem .7rem; margin: .13rem 0; border-radius: .55rem; color: var(--muted); font-size: .92rem; text-decoration: none; }
+.sidebar a:hover, .sidebar a[aria-current] { background: var(--accent-bg); color: var(--accent); }
+.sidebar a[aria-current] { font-weight: 750; }
+main { min-width: 0; }
+article {
+  padding: clamp(1.1rem, 4vw, 3.2rem); border: 1px solid var(--line);
+  background: var(--surface); border-radius: 1rem; overflow-wrap: break-word;
+}
+h1, h2, h3 { line-height: 1.32; margin: 0; }
+h1 { font-size: clamp(1.85rem, 4.4vw, 2.9rem); font-weight: 780; }
+h2 { margin-top: 2.05rem; font-size: 1.5rem; }
+h3 { margin-top: 1.6rem; font-size: 1.19rem; }
+p, ol, ul, table, pre, blockquote { margin: .8rem 0 1.15rem; }
+p, li { max-width: 74ch; }
+.lead { font-size: 1.1rem; color: var(--muted); }
+li + li { margin-top: .4rem; }
+:not(pre) > code { background: var(--accent-bg); color: var(--ink); padding: .09em .36em; border-radius: .35em; font-size: .9em; overflow-wrap: anywhere; }
+pre { padding: 1rem 1.15rem; border-radius: .7rem; background: var(--code); color: var(--code-text); overflow-x: auto; line-height: 1.6; }
+blockquote { margin-left: 0; padding: .15rem 1rem; border-left: .23rem solid var(--accent); background: var(--accent-bg); border-radius: 0 .7rem .7rem 0; }
+blockquote p { margin: .6rem 0; }
+table { width: 100%; border-collapse: collapse; font-size: .94rem; }
+th, td { padding: .63rem .75rem; text-align: start; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { background: var(--accent-bg); }
+.downloads { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.35rem; }
+.downloads a, .guide-card { text-decoration: none; }
+.downloads a { display: inline-block; padding: .5rem .86rem; border: 1px solid var(--line); background: var(--accent-bg); border-radius: .65rem; font-weight: 650; }
+.guides { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; margin-top: 1.4rem; }
+.guide-card { padding: .9rem 1rem; border: 1px solid var(--line); border-radius: .7rem; color: var(--ink); }
+.guide-card:hover { border-color: var(--accent); background: var(--accent-bg); }
+.guide-card strong, .guide-card span { display: block; }
+.guide-card span { margin-top: .15rem; color: var(--muted); font-size: .89rem; }
+.pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .55rem 1rem; margin: 1.2rem .3rem .35rem; font-size: .92rem; }
+@media (max-width: 680px) {
+  .layout { display: block; padding: 1rem .75rem 2rem; }
+  .top-inner { padding: .65rem .9rem; }
+  .sidebar { position: static; padding-bottom: .75rem; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .sidebar a { font-size: .82rem; line-height: 1.4; padding: .25rem .38rem; }
+  .guides { grid-template-columns: 1fr; }
+  th, td { padding: .45rem .5rem; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
