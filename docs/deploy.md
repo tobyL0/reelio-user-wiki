@@ -13,7 +13,7 @@
 * 两个可用的宿主机端口。示例用 `8096` 打开管理网页，用 `18096` 连接播放器。数据库和 Redis 由 Compose 启动，通过项目内部网络连接。
 * 两份不同的密码，分别用于数据库和首次登录。使用官方镜像时，若要启用新建媒体库和扫描，还需准备 Reelio 激活码。
 
-下载本页的两个文件，保存到 NAS 上同一个新目录，例如 `/vol1/1000/docker/reelio`。保留 `compose.yaml` 的文件名，将 `env.example` 复制成 `.env`。在 NAS 的 Docker 项目界面导入时，也选择这个目录作为项目目录。
+下载本页的两个文件，保存到 NAS 上同一个新目录，例如 `/volume1/docker/reelio`。保留 `compose.yaml` 的文件名，将 `env.example` 复制成 `.env`。在 NAS 的 Docker 项目界面导入时，也选择这个目录作为项目目录。
 
 ```bash
 cp env.example .env

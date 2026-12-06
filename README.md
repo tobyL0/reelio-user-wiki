@@ -1,6 +1,6 @@
 # Reelio 用户 Wiki
 
-Reelio 的独立使用指南，使用 VitePress 发布。 [访问网站](https://tobyl0.github.io/reelio-user-wiki/)
+Reelio 的独立使用指南，使用 VitePress 发布。
 
 ## 编辑与预览
 
